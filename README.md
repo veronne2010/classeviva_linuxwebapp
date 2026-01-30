@@ -27,6 +27,7 @@ It is just a web launcher and does **not include or redistribute ClasseViva** in
  - Download the .exe file from the release page
  - Execute it
  - Done! you have your Web App installed
+
  **N.B. Windows version is actually in beta. Try at your risk (you may have to have that installed for all life)**
 
 ### Linux
@@ -38,6 +39,7 @@ It is just a web launcher and does **not include or redistribute ClasseViva** in
 ## Help and contribute
 
 To contribute: fork the repo, make the changes you want to do and open a pull request. I'll review it in a week
+
 To request help: open an'issue
 
 ## Disclaimer
