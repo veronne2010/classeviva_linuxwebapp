@@ -3,24 +3,24 @@ param (
     [string]$Utenza = "1"
 )
 
-$linea = "=" * 80
-function Write-Centered($text) {
-    $spazi = [Math]::Floor((80 - $text.Length) / 2)
-    Write-Host (" " * $spazi + $text)
-}
-
 $home = [Environment]::GetFolderPath("UserProfile")
 $cvvFolder = "$home\.cvv"
 $iconsFolder = "$cvvFolder\icons"
 
 function Scarica-File($url, $dest) {
-    Invoke-WebRequest -Uri $url -OutFile $dest
+    Invoke-WebRequest -Uri $url -OutFile $dest -UseBasicParsing
+}
+
+function Installa-PySide6 {
+    try {
+        python -c "import PySide6" 2>$null
+    } catch {
+        & python -m pip install --upgrade pip
+        & python -m pip install pyside6
+    }
 }
 
 if ($Operazione -eq "installazione") {
-    Write-Host $linea
-    Write-Centered "Installazione Classeviva Web App"
-    Write-Host $linea
 
     New-Item -ItemType Directory -Path $iconsFolder -Force | Out-Null
 
@@ -48,7 +48,8 @@ if ($Operazione -eq "installazione") {
         }
     }
 
-    # Creazione collegamento desktop
+    Installa-PySide6
+
     $desktopFile = "$home\Desktop\$desktopName.lnk"
     $WshShell = New-Object -ComObject WScript.Shell
     $shortcut = $WshShell.CreateShortcut($desktopFile)
@@ -59,9 +60,6 @@ if ($Operazione -eq "installazione") {
 }
 
 elseif ($Operazione -eq "rimozione") {
-    Write-Host $linea
-    Write-Centered "Rimozione Classeviva Web App"
-    Write-Host $linea
     Remove-Item -Path $cvvFolder -Recurse -Force -ErrorAction SilentlyContinue
     Get-ChildItem "$home\Desktop" -Filter "Classeviva Web*" | Remove-Item -Force
 }
