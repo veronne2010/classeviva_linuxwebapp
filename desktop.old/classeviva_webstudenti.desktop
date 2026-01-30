@@ -1,7 +1,0 @@
-[Desktop Entry]
-Name=Classeviva Web Studenti
-Exec=python3 /home/$USER/.cvv/classeviva_webstudenti.py
-Icon=/home/$USER/.cvv/icons/classeviva_studenti.png
-Type=Application
-Categories=Network;
-StartupNotify=true
