@@ -16,11 +16,30 @@ It is just a web launcher and does **not include or redistribute ClasseViva** in
 
 ## Requirements
 
-- Python 3.x
-- [pywebview](https://pywebview.flowrl.com/) library
-- KDE Plasma 6
+- Windows 10/11 or Linux
+- Python 3.14
+- pyside6 library
+- KDE Plasma 6 (advice for linux)
 
-Install dependencies with:
+## Installation
 
-```bash
-pip install pywebview
+### Windows
+ - Download the .exe file from the release page
+ - Execute it
+ - Done! you have your Web App installed
+ **N.B. Windows version is actually in beta. Try at your risk (you may have to have that installed for all life)**
+
+### Linux
+ - Download the .sh file from the release page
+ - Do this commands
+    chmod +x installer.sh
+ - Done! you have your Web App Installed!
+
+## Help and contribute
+
+To contribute: fork the repo, make the changes you want to do and open a pull request. I'll review it in a week
+To request help: open an'issue
+
+## Disclaimer
+
+THIS is just a web launcher and does **not include or redistribute ClasseViva** in any way.
